@@ -547,7 +547,7 @@ textarea{background:#fff}
 .reflect .caps{color:#A0907F}
 .you-line{font:400 italic 17px/22px var(--serif);color:#8A7B70}
 .reflect-rule{width:28px;height:1px;background:var(--taupe);margin:14px 0 16px;opacity:.7}
-.reflect-line{font:400 26px/32px var(--serif);color:var(--espresso);letter-spacing:-.005em}
+.reflect-line{font:400 31px/38px var(--serif);color:var(--espresso);letter-spacing:-.005em}
 textarea::placeholder{font:400 15px/22px var(--sans);font-style:normal;color:#A0907F;opacity:1}
 /* question + answers live together in one card */
 .q-card{background:#fff;border-radius:24px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:10px;margin-top:8px;box-shadow:0 1px 0 rgba(46,38,32,.04),0 14px 30px -20px rgba(46,38,32,.25)}
@@ -696,3 +696,102 @@ details.renew-box .small{margin-top:12px}
 .foot-ig{display:inline-flex;align-items:center;gap:8px;color:#5C4C40;text-decoration:none;font:500 13px var(--sans);letter-spacing:.02em}
 .foot-ig:hover{color:#2E2620}
 .foot-ig:focus-visible{outline:2px solid #2E2620;outline-offset:4px;border-radius:6px}
+
+/* founding: three clear steps */
+.offer-steps{list-style:none;padding:0;margin:36px 0 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offer-steps li{display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(46,38,32,.18);padding-top:16px}
+.offer-steps b{font:400 26px/1.2 "Cormorant",Georgia,serif;color:#2E2620}
+.offer-steps span:not(.eyebrow){font:400 15px/1.55 "DM Sans",system-ui,sans-serif;color:#5C4C40}
+@media (max-width:820px){.offer-steps{grid-template-columns:1fr}}
+
+/* marquee only on larger screens */
+@media (max-width:820px){.marquee{display:none}}
+
+/* ===== Mobile compact pass (research: one-column, CTA in thumb reach, shorter sections) ===== */
+.m-cta{display:none}
+@media (max-width:820px){
+  .letter,.try,.app,.seasons,.built,.founding,.questions{padding-top:64px!important;padding-bottom:64px!important}
+  .split-head{gap:14px!important;margin-bottom:28px!important}
+  .h2{margin-bottom:12px}
+  /* letter: shorter portrait */
+  .letter-grid{gap:24px!important}
+  .letter-grid .arch{width:100%!important;height:300px!important;max-height:none!important;object-fit:cover;object-position:center 35%}
+  /* try: chips as compact pills */
+  .chips{display:flex!important;flex-wrap:wrap;gap:8px!important}
+  .chips .chip{width:auto!important;padding:10px 14px!important;font-size:15px!important}
+  .moment-ph{min-height:0!important}
+  /* app: steps as a compact 2×2 legend */
+  .app-steps{display:grid!important;grid-template-columns:1fr 1fr;gap:16px 14px!important;margin-bottom:28px!important}
+  .app-steps li{padding:0!important;border:0!important;gap:4px!important}
+  .app-steps li b{font-size:20px!important}
+  .app-steps li span:not(.n){font-size:13.5px!important;line-height:1.45!important}
+  /* seasons: swipeable row instead of four tall cards */
+  .season-cards{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin:0 -24px!important;padding:0 24px 8px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .season-cards::-webkit-scrollbar{display:none}
+  .season-cards article{flex:0 0 74%;scroll-snap-align:start}
+  .season-cards .arch{height:280px!important;width:100%!important;object-fit:cover}
+  .season-swipe{display:block;margin-top:10px;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#7A6556}
+  /* built: 2×2 principles, compact proof */
+  .cols4{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 16px!important;margin-top:24px!important}
+  .cols4 h3{font-size:22px!important;line-height:1.2!important;margin:6px 0!important}
+  .cols4 .small{font-size:14px!important;line-height:1.5!important}
+  .proof{margin-top:48px!important;gap:24px!important}
+  .pc{min-height:0!important;padding:22px!important}
+  .pc-photo{min-height:260px!important}
+  /* join: shorter photo */
+  .join-photo{height:260px!important;min-height:0!important}
+  .join-photo img{height:100%!important;object-fit:cover}
+  /* sticky CTA in thumb reach; top CTA hidden to avoid duplicates */
+  .nav-cta{display:none!important}
+  .m-cta{display:flex;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:70;justify-content:center;align-items:center;min-height:52px;border-radius:999px;background:#2E2620;color:#F7F3EE;font:500 16px var(--sans);text-decoration:none;box-shadow:0 10px 30px rgba(46,38,32,.25);transform:translateY(140%);transition:transform .3s ease}
+  .m-cta.on{transform:none}
+  .consent{bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media (min-width:821px){.season-swipe{display:none}}
+@media (prefers-reduced-motion:reduce){.m-cta{transition:none}}
+
+@media (max-width:820px){
+  .season-cards{scroll-padding-inline:24px}
+  .moment{padding:22px!important}
+  .moment-line{font-size:24px!important;line-height:1.25!important}
+  .moment-try p{font-size:14px!important}
+}
+
+@media (max-width:820px){
+  .app-stage{display:flex!important;flex-direction:column!important}
+  .app-steps{order:0!important}
+  .phone-wrap{order:1!important}
+  .app-steps li{display:flex!important;flex-direction:column!important;grid-template-columns:none!important}
+  .app-steps li .n{font-size:12px!important;letter-spacing:.14em;color:#7A6556;margin:0!important}
+  .app-steps li b{line-height:1.15!important}
+}
+
+/* mobile overflow fixes */
+@media (max-width:820px){
+  .foot nav{flex-wrap:wrap;gap:14px 22px}
+  .foot nav a{padding:6px 0}
+  .phone-wrap,.phone{max-width:100%}
+  .phone-ctrl,.demo-note{max-width:100%}
+}
+html,body{overflow-x:clip}
+
+/* longevity note under seasons */
+.season-note{max-width:620px;margin:40px 0 0;font:400 17px/27px var(--sans);color:#6e6056}
+@media (max-width:760px){.season-note{margin-top:28px;font-size:15px;line-height:24px}}
+
+/* structure line + membership list */
+.season-facts{margin:18px 0 0;font:500 12px/16px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#7A6556}
+.member-list{list-style:none;margin:8px 0 48px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 48px;max-width:1100px}
+.member-list li{position:relative;padding-left:26px;font:400 17px/26px var(--sans);color:#2E2620}
+.member-list li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:#B8A79A}
+@media (max-width:760px){.member-list{grid-template-columns:1fr;gap:10px;margin-bottom:36px}.member-list li{font-size:15px;line-height:23px}}
+
+/* hero buttons: keep the text link on one line, wrap under the button on small screens */
+.cover-ctas .link-light{white-space:nowrap}
+@media (max-width:760px){.cover-ctas{flex-wrap:wrap;row-gap:16px}}
+
+/* founder letter: full on desktop, short on phones */
+.letter-short{display:none}
+.letter-full .body,.letter-short .body{margin:0 0 14px}
+.letter-close{margin:22px 0 18px;font:italic 300 26px/34px var(--serif);color:#2E2620}
+@media (max-width:760px){.letter-full{display:none}.letter-short{display:block}.letter-close{font-size:22px;line-height:30px}}
