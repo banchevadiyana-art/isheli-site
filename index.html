@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://isheli.app/">
 <link rel="preload" href="assets/fonts/CormorantGaramond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/v2.css?v=5">
+<link rel="stylesheet" href="assets/v2.css?v=6">
 <script src="assets/consent.js?v=2" defer></script>
 </head>
 <body>
@@ -26,9 +26,9 @@
 </g>
 </svg></a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="#app">How it works</a><a href="#try">Try it</a><a href="#founding">Founding</a><a href="#questions">Questions</a>
+    <a href="#app">How it works</a><a href="#try">Try it</a><a href="#founding">Waiting list</a><a href="#questions">Questions</a>
   </nav>
-  <a class="btn btn-light nav-cta" href="#join">Join the waitlist</a>
+  <a class="btn btn-light nav-cta" href="#join">Join the waiting list</a>
 </header>
 
 <main id="top">
@@ -48,7 +48,7 @@
         <h1 id="cover-h">Ten quiet minutes<br>to hear your own voice again.</h1>
         <p class="cover-lead">A private space on your iPhone for short reflections, small practices, and finding your way back to yourself.</p>
         <div class="cover-ctas">
-          <a class="btn btn-light" href="#join">Join the waitlist</a>
+          <a class="btn btn-light" href="#join">Join the waiting list</a>
           <a class="link-light" href="#try">Try your first practice <span aria-hidden="true">↓</span></a>
         </div>
         <p class="cover-reassure">Free to join · No payment today · What you write in the app stays on your iPhone</p>
@@ -63,7 +63,7 @@
   <div class="wrap try-grid">
     <div>
       <p class="eyebrow eyebrow-blue">Start where you are</p>
-      <h2 id="try-h" class="h2">What feels heaviest<br>right now?</h2>
+      <h2 id="try-h" class="h2">Which one feels true<br>today?</h2>
       <p class="body">Pick one. There’s no wrong answer. This is how a first practice in the app begins.</p>
       <div class="chips" role="radiogroup" aria-label="What feels heaviest right now">
         <button class="chip" role="radio" aria-checked="true" data-k="myself-last">I keep putting myself last</button>
@@ -77,10 +77,10 @@
     <div class="moment-ph" id="moment-ph" style="background-image:url(assets/img/body.jpg)">
       <div class="moment" aria-live="polite">
         <p class="caps-w">A moment for you</p>
-        <p class="moment-line" id="moment-line">You don’t have to earn rest. Let’s start with one moment that belongs to you.</p>
+        <p class="moment-line" id="moment-line">Guilt doesn’t mean you’re doing something wrong. It often arrives when you finally choose yourself.</p>
         <div class="moment-try"><p class="caps-w">One small thing to try</p><p><b id="moment-try-t">Put one thing for you first.</b> <span id="moment-try-d">Before you help anyone today, take five minutes that are only yours.</span></p></div>
         <div class="moment-meta">
-          <div><b id="moment-title">Old rules</b><small>Chapter 1 · about 10 minutes</small></div>
+          <div><b id="moment-title">Putting yourself first</b><small>Chapter 1 · about 10 minutes</small></div>
           <button class="btn btn-cream" id="moment-begin">Begin this practice</button>
         </div>
       </div>
@@ -205,36 +205,36 @@
             <section class="sheet" id="sheet" aria-hidden="true">
               <div class="sheet-top"><span class="grabber" aria-hidden="true"></span><button class="x glass" id="sheet-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dots" id="sheet-dots"><i class="on"></i><i></i><i></i><i></i></div></div>
               <div class="step is-on" data-st="0">
-                <h3 class="a-h" id="st-title">Old rules</h3>
-                <p class="body-s soft" id="st-insight">Some rules kept you safe once. You’ve outgrown them.</p>
+                <h3 class="a-h" id="st-title">Whose voice is this?</h3>
+                <p class="body-s soft" id="st-insight">Some rules helped you become who you are. Do they still fit?</p>
                 <div class="q-card">
                   <p class="caps">One question</p>
-                  <p class="a-q" id="st-q">Where did this rule come from?</p>
+                  <p class="a-q" id="st-q">Whose expectations are you living by?</p>
                   <div class="ph-chips" id="st-chips"></div>
-                  <p class="q-hint">Tap one, or say it in your own words next.</p>
+                  <p class="q-hint">Tap one, or write a little next — only if you want to.</p>
                 </div>
               </div>
               <div class="step" data-st="1">
                 <h3 class="a-h">In your own words</h3>
-                <p class="body-s soft">Say a little more, if you like.</p>
-                <textarea id="st-text" rows="4" placeholder="A few words, only for you"></textarea>
-                <p class="meta">Stays on this iPhone.</p>
+                <p class="body-s soft">A little more, only if you want to.</p>
+                <textarea id="st-text" rows="4" placeholder="Only if you want to"></textarea>
+                <p class="meta">No one else sees this. It isn’t sent to us.</p>
                 <button class="a-btn bottom" id="st-next1">Continue</button>
               </div>
               <div class="step" data-st="2">
                 <div class="reflect">
                   <p class="caps">You wrote</p>
-                  <p class="you-line" id="st-you">“my parents”</p>
+                  <p class="you-line" id="st-you">“my mum or dad”</p>
                   <span class="reflect-rule" aria-hidden="true"></span>
-                  <p class="reflect-line" id="st-reflect">You can keep the rules that still help and let the others go. You decide which.</p>
+                  <p class="reflect-line" id="st-reflect">Many rules start at home. They made sense back then. You get to choose which still fit.</p>
                 </div>
                 <button class="a-btn bottom" id="st-next2">Continue</button>
               </div>
               <div class="step" data-st="3">
                 <div class="try-wrap">
                   <p class="caps">One small thing to try</p>
-                  <h3 class="try-h" id="st-try">Put one thing for you first</h3>
-                  <p class="try-d" id="st-try-d">Write the old rule down. That’s all.</p>
+                  <h3 class="try-h" id="st-try">Name one rule that isn’t yours</h3>
+                  <p class="try-d" id="st-try-d">Write it down. You don’t have to change it yet.</p>
                   <div class="cairn-drop" id="cairn-drop" aria-hidden="true"></div>
                   <p class="stone-msg" id="stone-msg" hidden>Your stone is placed.</p>
                 </div>
@@ -317,7 +317,7 @@
   <div class="wrap">
     <div class="split-head">
       <div>
-        <p class="eyebrow eyebrow-blue">Founding membership</p>
+        <p class="eyebrow eyebrow-blue">The waiting list</p>
         <h2 id="founding-h" class="h2">Your first three months are on us.</h2>
       </div>
       <p class="body">Join before launch and get your founding code on launch day.</p>
@@ -329,14 +329,14 @@
       <p class="o-note">Your founding price stays yours while your subscription remains active.</p>
     </div>
     <ol class="timeline">
-      <li><p class="eyebrow dot dark">Today</p><h3>Join the waitlist</h3><p class="small">Free. Nothing to pay.</p></li>
+      <li><p class="eyebrow dot dark">Today</p><h3>Join the waiting list</h3><p class="small">Free. Nothing to pay.</p></li>
       <li><p class="eyebrow dot">Before launch</p><h3>Launch updates</h3><p class="small">A first practice to try and about one short letter a month.</p></li>
       <li><p class="eyebrow dot">Launch day</p><h3>Your founding code</h3><p class="small">Redeem it in the App Store and choose yearly or monthly.</p></li>
       <li><p class="eyebrow dot">After 3 months</p><h3>Your membership continues</h3><p class="small">At your founding price, unless you cancel.</p></li>
     </ol>
     <form class="join" data-src="founding" novalidate>
       <input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email">
-      <button class="btn btn-dark" type="submit">Join as a founding member</button>
+      <button class="btn btn-dark" type="submit">Join the waiting list</button>
     </form>
     <p class="join-note" role="status" aria-live="polite"></p>
     <p class="tiny">By joining you’ll receive launch updates and about one letter a month from Diyana. Unsubscribe any time. Your email is never sold. <a href="privacy.html#our-website-and-waitlist">Privacy</a></p>
@@ -354,9 +354,9 @@
     <h2 id="q-h" class="h2">Before you join</h2>
     <div class="faq">
       <details open><summary>What exactly is ishéli?</summary><p>An iPhone app for short, guided reflection. At your own pace: one question, a reflection in plain words, and one small thing to try. About ten minutes.</p></details>
-      <details><summary>Do I pay anything now?</summary><p>No. Joining the waitlist is free and needs no payment. You only start a subscription if you redeem your founding code in the App Store after launch.</p></details>
+      <details><summary>Do I pay anything now?</summary><p>No. Joining the waiting list is free and needs no payment. You only start a subscription if you redeem your founding code in the App Store after launch.</p></details>
       <details><summary>When will I get access?</summary><p>Soon, on iPhone first. Your code arrives by email on launch day. Android later: join and you’ll hear the day it’s ready.</p></details>
-      <details><summary>What happens to what I write?</summary><p>In the app, what you write is stored on your iPhone. There’s no account, and nothing you write is sent to us. If you back up your iPhone, Apple’s backup may include it. You can delete everything in the app at any time. The waitlist keeps only your email address.</p></details>
+      <details><summary>What happens to what I write?</summary><p>In the app, what you write is stored on your iPhone. There’s no account, and nothing you write is sent to us. If you back up your iPhone, Apple’s backup may include it. You can delete everything in the app at any time. The waiting list keeps only your email address.</p></details>
       <details><summary>What happens after the 3 free months?</summary><p>Your subscription renews automatically at your founding price, €29.99 a year or €4.99 a month, until you cancel. Cancel at least 24 hours before the free months end in Settings › your name › Subscriptions to avoid being charged. Your founding price stays yours while your subscription remains active.</p></details>
       <details><summary>Is this therapy?</summary><p>No. ishéli is a companion for reflection, not medical or psychological care. In an emergency, call your local emergency number.</p></details>
     </div>
@@ -385,7 +385,7 @@
     <p class="body">The voice you stopped listening to is still here. Join before launch and your first three months are free.</p>
     <form class="join" data-src="join" novalidate>
       <input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email">
-      <button class="btn btn-dark" type="submit">Join the waitlist</button>
+      <button class="btn btn-dark" type="submit">Join the waiting list now</button>
     </form>
     <p class="join-note" role="status" aria-live="polite"></p>
     <p class="tiny">Free to join. Launch updates and about one letter a month. Unsubscribe any time. <a href="privacy.html#our-website-and-waitlist">Privacy</a></p>
@@ -407,6 +407,6 @@
 </footer>
 
 <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
-<script src="assets/v2.js?v=5"></script>
+<script src="assets/v2.js?v=6"></script>
 </body>
 </html>
