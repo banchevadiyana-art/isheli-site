@@ -773,7 +773,13 @@ details.renew-box .small{margin-top:12px}
   .phone-wrap,.phone{max-width:100%}
   .phone-ctrl,.demo-note{max-width:100%}
 }
-html,body{overflow-x:clip}
+/* no sideways scrolling on phones (Safari-safe: hidden first, clip where supported) */
+html,body{overflow-x:hidden;max-width:100%}
+body{position:relative}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+html,body{overscroll-behavior-x:none}
+.season-cards,.hscroll{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+img,video{max-width:100%}
 
 /* longevity note under seasons */
 .season-note{max-width:620px;margin:40px 0 0;font:400 17px/27px var(--sans);color:#6e6056}
@@ -795,3 +801,7 @@ html,body{overflow-x:clip}
 .letter-full .body,.letter-short .body{margin:0 0 14px}
 .letter-close{margin:22px 0 18px;font:italic 300 26px/34px var(--serif);color:#2E2620}
 @media (max-width:760px){.letter-full{display:none}.letter-short{display:block}.letter-close{font-size:22px;line-height:30px}}
+
+/* hero pill: second part on its own line on phones */
+.pill-2{white-space:nowrap}
+@media (max-width:600px){.glass-pill{flex-wrap:wrap;row-gap:2px}.pill-sep{display:none}.pill-2{flex-basis:100%}.glass-pill .pill-ic{display:none}}
