@@ -11,8 +11,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);color:var(--ink);background:var(--surface);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{font-family:var(--sans);color:var(--ink);background:var(--surface);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
@@ -198,7 +198,7 @@ textarea:focus{outline:none;border-color:var(--blue)}
 .sign{display:flex;align-items:baseline;gap:10px;margin-top:28px}.sign span{font:300 italic 30px var(--serif)}
 
 /* marquee */
-.marquee{overflow:hidden;border-top:1px solid rgba(26,26,26,.16);border-bottom:1px solid rgba(26,26,26,.16);padding:22px 0;background:#fff}
+.marquee{overflow:hidden;max-width:100%;border-top:1px solid rgba(26,26,26,.16);border-bottom:1px solid rgba(26,26,26,.16);padding:22px 0;background:#fff}
 .marquee-track{display:flex;align-items:center;gap:28px;width:max-content;animation:mq 40s linear infinite}
 .marquee span{font:300 italic 34px/1 var(--serif);white-space:nowrap} .marquee i{color:var(--blue);font-style:normal;font-size:16px}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -547,7 +547,7 @@ textarea{background:#fff}
 .reflect .caps{color:#A0907F}
 .you-line{font:400 italic 17px/22px var(--serif);color:#8A7B70}
 .reflect-rule{width:28px;height:1px;background:var(--taupe);margin:14px 0 16px;opacity:.7}
-.reflect-line{font:400 31px/38px var(--serif);color:var(--espresso);letter-spacing:-.005em}
+.reflect-line{font:400 26px/32px var(--serif);color:var(--espresso);letter-spacing:-.005em}
 textarea::placeholder{font:400 15px/22px var(--sans);font-style:normal;color:#A0907F;opacity:1}
 /* question + answers live together in one card */
 .q-card{background:#fff;border-radius:24px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:10px;margin-top:8px;box-shadow:0 1px 0 rgba(46,38,32,.04),0 14px 30px -20px rgba(46,38,32,.25)}
