@@ -812,7 +812,7 @@ img,video{max-width:100%}
 
 /* optional name on the first screen */
 .name-field{display:flex;flex-direction:column;gap:6px;margin:2px 6px 2px}
-.name-field span{font:500 11px/14px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#7A6556}
+.name-field span{font:300 italic 18px/22px var(--serif);color:#6e6056}
 .name-field input{font:400 16px/20px var(--sans);color:var(--ink);background:#fff;border:1px solid rgba(46,38,32,.14);border-radius:14px;padding:11px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
 .name-field input:focus{border-color:#A08A7A;box-shadow:0 0 0 3px rgba(160,138,122,.18)}
 .name-field input::placeholder{color:#A39589}

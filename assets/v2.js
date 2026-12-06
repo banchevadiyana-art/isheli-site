@@ -71,7 +71,7 @@ $$('.chip').forEach(c=>c.addEventListener('click',()=>{
 $('#moment-begin').addEventListener('click',()=>{
   window.ishTrack&&ishTrack('try_begin_clicked');
   $('#app').scrollIntoView({behavior:'smooth'});
-  yours=true; stopLoop(); setTimeout(()=>{App.reset(true);App.openPractice()},900);
+  yours=true; stopLoop(); hint.classList.add('yours'); hintText.textContent='Your turn · tap anywhere to explore'; tryPill&&tryPill.classList.add('gone'); setTimeout(()=>{App.reset(true);App.openPractice()},900);
 });
 
 /* forms (preview never sends real sign-ups) */
@@ -84,16 +84,15 @@ $$('form.join').forEach(f=>{
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){input.setAttribute('aria-invalid','true');note.textContent='That email doesn’t look quite right. Please check it.';return input.focus();}
     btn.textContent='Saving…';btn.disabled=true;
     try{
-      if(!LIVE){await wait(700);siteToast('Preview: you’re on the list','On the live site this sends a confirmation email. Nothing was sent from this preview.');}
+      if(!LIVE){await wait(700);siteToast('Preview only','On the live site this sends a confirmation email. Nothing was sent from this preview.');f.reset();f.classList.add('joined');}
       else{
         const body='email='+encodeURIComponent(email)+'&userGroup=website'+'&mailingLists=';
         const r=await fetch('https://app.loops.so/api/newsletter-form/'+FORM_ID,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
         let d={};try{d=await r.json()}catch(_){}
-        if(r.ok&&d.success!==false){ siteToast('Thank you, you’re on the list','New here? Check your inbox (and spam) and tap “Confirm” to join the waiting list. Already joined? You’re all set.');note.textContent='New here? Check your inbox (and spam) and tap “Confirm”. Already joined? You’re all set.'; window.ishTrack&&ishTrack('generate_lead',{method:'waitlist',demo_completed:!!window.__ishDemoDone}); }
-        else if((d.message||'').toLowerCase().includes('already')) siteToast('You’re already on the list','Nothing else to do. Your founding code comes on launch day.');
+        if(r.ok&&d.success!==false){ siteToast('Almost there','Check your inbox (and spam) and tap “Confirm” to save your place.');f.reset();f.classList.add('joined');note.textContent='Check your inbox (and spam) and tap “Confirm” to save your place.'; window.ishTrack&&ishTrack('generate_lead',{method:'waitlist',demo_completed:!!window.__ishDemoDone}); }
+        else if((d.message||'').toLowerCase().includes('already')) {siteToast('You’re already on the list','Nothing else to do. Your code arrives on launch day.');f.reset();f.classList.add('joined');}
         else siteToast('That didn’t go through','Please try again in a moment, or write to hello@isheli.app.');
       }
-      f.reset();f.classList.add('joined');
     }catch(_){siteToast('That didn’t go through','Check your connection and try again.')}
     finally{btn.textContent=label;btn.disabled=false}
   });
@@ -169,7 +168,7 @@ const App={
     const c=$('#st-chips'); c.innerHTML='';
     p[3].forEach(o=>{const b=document.createElement('button');b.textContent=o;b.addEventListener('click',()=>{$$('button',c).forEach(x=>x.classList.toggle('on',x===b));this.answer=o;setTimeout(()=>this.step(1),450)});c.appendChild(b)});
   },
-  openPractice(){ if(this.done) return this.toast('Done for today · come back tomorrow'); this.tab('today'); this.step(0); $('#sheet').classList.add('open'); $('#sheet').setAttribute('aria-hidden','false'); },
+  openPractice(){ if(this.done) return this.toast('You’re done for today. The next practice opens tomorrow.'); this.tab('today'); this.step(0); $('#sheet').classList.add('open'); $('#sheet').setAttribute('aria-hidden','false'); },
   closePractice(){ $('#sheet').classList.remove('open'); $('#sheet').setAttribute('aria-hidden','true'); stepsLive(null); },
   step(n){
     $$('.step').forEach(s=>{const i=+s.dataset.st; s.classList.toggle('is-on',i===n); s.classList.toggle('was',i<n)});
@@ -201,10 +200,10 @@ const App={
   renderEcho(){ const L=ECHO[this.moment]; const line=$('#echo-line'); line.classList.add('fade'); setTimeout(()=>{line.textContent=L[this.echoIdx%L.length];$('#echo-eb').textContent='Today’s Echo · '+EYEBROW[this.moment];line.classList.remove('fade')},200) },
   nextEcho(){ const keys=Object.keys(ECHO); this.moment=keys[(keys.indexOf(this.moment)+1)%keys.length]; this.echoIdx=0; this.renderEcho(); },
   keep(){
-    const t=$('#echo-line').textContent; if(this.kept.includes(t)) return this.toast('Already in Mine');
+    const t=$('#echo-line').textContent; if(this.kept.includes(t)) return this.toast('Already saved in Mine');
     this.kept.unshift(t); $('#mine-empty')?.remove();
     const e=document.createElement('div'); e.className='entry added'; e.innerHTML='<p class="q"></p><p class="meta">Kept from Echo</p>'; $('.q',e).textContent=t; $('#mine-echoes').prepend(e);
-    this.toast('Kept in Mine, with your words');
+    this.toast('Saved to Mine');
   },
   reset(keepPractice){
     this.stones=0; this.done=false; this.moment=new Date().getHours()<11?'morning':new Date().getHours()>=19?'evening':'ordinary';
@@ -260,7 +259,7 @@ phone.addEventListener('pointerdown',e=>{ if(e.isTrusted&&tryPill) tryPill.class
 /* the moment she touches the phone, it becomes hers */
 phone.addEventListener('pointerdown',e=>{
   if(!e.isTrusted||!looping) return;
-  stopLoop(); yours=true; swallow=true; hint.classList.add('yours'); hintText.textContent='It’s yours now · tap around';
+  stopLoop(); yours=true; swallow=true; hint.classList.add('yours'); hintText.textContent='Your turn · tap anywhere to explore';
   App.reset();
 },true);
 let swallow=false;

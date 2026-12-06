@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ishéli — a new era of me</title>
-<meta name="description" content="Your next chapter starts with one question. Ten quiet minutes a day to understand what you feel, what you need and what you want next. For the woman you’re becoming. Ten minutes a day to understand yourself, let go of rules that no longer fit, and grow into a life that feels like your own. Coming soon to the App Store.">
+<meta name="description" content="For the woman you’re becoming. Ten minutes a day to understand yourself, let go of rules that no longer fit, and grow into a life that feels like your own. Coming soon to the App Store.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:title" content="ishéli — a new era of me">
-<meta property="og:description" content="Your next chapter starts with one question. Ten quiet minutes a day to understand what you feel, what you need and what you want next. For the woman you’re becoming. Ten minutes a day to understand yourself, let go of rules that no longer fit, and grow into a life that feels like your own. Coming soon to the App Store.">
+<meta property="og:description" content="For the woman you’re becoming. Ten minutes a day to understand yourself, let go of rules that no longer fit, and grow into a life that feels like your own. Coming soon to the App Store.">
 <meta property="og:image" content="https://isheli.app/assets/img/cover-sea.jpg">
 <meta property="og:url" content="https://isheli.app/">
 <link rel="canonical" href="https://isheli.app/">
 <link rel="preload" href="assets/fonts/CormorantGaramond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/v2.css?v=12">
+<link rel="stylesheet" href="assets/v2.css?v=13">
 <script src="assets/consent.js?v=2" defer></script>
 </head>
 <body>
@@ -92,7 +92,7 @@
       <p class="eyebrow eyebrow-blue">Where are you right now?</p>
       <h2 id="try-h" class="h2">Which one feels<br>true today?</h2>
       <p class="body">There’s no right answer. Pick the one that sounds most like you, and see where one question takes you.</p>
-      <div class="chips" role="radiogroup" aria-label="What feels heaviest right now">
+      <div class="chips" role="radiogroup" aria-label="Which one feels true today?">
         <button class="chip" role="radio" aria-checked="true" data-k="myself-last">I keep putting myself last</button>
         <button class="chip" role="radio" aria-checked="false" data-k="own-rules">I live by rules I never chose</button>
         <button class="chip" role="radio" aria-checked="false" data-k="say-what-i-think">I say yes when I mean no</button>
@@ -108,7 +108,7 @@
         <div class="moment-try"><p class="caps-w">One small thing to try</p><p><b id="moment-try-t">Take five minutes that are only yours.</b> <span id="moment-try-d">Before your day fills up: a walk, a coffee, a few pages. Anything that’s just for you.</span></p></div>
         <div class="moment-meta">
           <div><b id="moment-title">Putting yourself first</b><small>about 10 minutes</small></div>
-          <button class="btn btn-cream" id="moment-begin">Try it now</button>
+          <button class="btn btn-cream" id="moment-begin">Try this practice</button>
         </div>
       </div>
     </div>
@@ -144,7 +144,7 @@
 
             <!-- Start (onboarding S3) -->
             <section class="scr scr-start is-on" data-scr="start">
-              <label class="name-field"><span>What should I call you?</span><input id="ph-name" type="text" autocomplete="given-name" maxlength="20" placeholder="Your name (optional)" aria-label="What should I call you? Optional"></label>
+              <label class="name-field"><span>Your name, if you’d like</span><input id="ph-name" type="text" autocomplete="given-name" maxlength="20" placeholder="First name" aria-label="Your name, if you’d like"></label>
               <h3 class="ph-h start-h">Where do you want to start?</h3>
               <button class="area" data-area="body" style="background-image:url(assets/img/body.jpg)"><span class="area-ic">❦</span><b>BODY</b><small>my energy, my rest, how I care for me</small></button>
               <button class="area" data-area="mind" style="background-image:url(assets/img/mind.jpg)"><span class="area-ic">☾</span><b>MIND</b><small>my beliefs, my habits, my yes and no</small></button>
@@ -155,20 +155,20 @@
             <!-- Today -->
             <section class="scr scr-today" data-scr="today">
               <div class="hero-ph" id="ph-hero" style="background-image:url(assets/img/mind.jpg)">
-                <p class="hero-date" id="ph-date">Sat · 21 Nov</p>
-                <h3 class="hero-greet" id="ph-greet">Good evening.</h3>
+                <p class="hero-date" id="ph-date">Today</p>
+                <h3 class="hero-greet" id="ph-greet">Hello.</h3>
               </div>
               <button class="glass-card" id="ph-card">
                 <span class="caps">Today’s practice · 10 min</span>
                 <b id="ph-card-t">Whose voice is this?</b>
-                <span class="glass-row"><span class="pill">Begin</span><span class="caps soft-c">Chapter 1</span></span>
+                <span class="glass-row"><span class="pill">Start</span><span class="caps soft-c">Chapter 1</span></span>
               </button>
               <div class="glass-card done" id="ph-done" hidden>
                 <span class="caps">Done for today</span>
                 <b>That was for you.</b>
                 <span class="glass-sub">Come back tomorrow for the next one.</span>
               </div>
-              <div class="sec-row"><span>Your season</span><span class="sec-cairn"><span class="mini-cairn" id="mini-cairn"></span><span class="caps"><span id="ph-stones">2 stones</span></span></span></div>
+              <div class="sec-row"><span>Your season</span><span class="sec-cairn"><span class="mini-cairn" id="mini-cairn"></span><span class="caps"><span id="ph-stones">No stones yet</span></span></span></div>
               <div class="hscroll">
                 <div class="tall" data-a="body" style="background-image:url(assets/img/body.jpg)"><b>Body</b><span>now</span></div>
                 <div class="tall" data-a="mind" style="background-image:url(assets/img/mind.jpg)"><b>Mind</b><span>next</span></div>
@@ -183,7 +183,7 @@
               <h3 class="brown-h">Chapters</h3>
               <p class="caps c-cream sub-caps">Four seasons</p>
               <ul class="b-list">
-                <li data-a="body"><i style="background-image:url(assets/img/body.jpg)"></i><span>Body</span><em>2 stones</em></li>
+                <li data-a="body"><i style="background-image:url(assets/img/body.jpg)"></i><span>Body</span><em>now</em></li>
                 <li data-a="mind"><i style="background-image:url(assets/img/mind.jpg)"></i><span>Mind</span><em>next</em></li>
                 <li data-a="soul"><i style="background-image:url(assets/img/soul.jpg)"></i><span>Soul</span><em>later</em></li>
                 <li data-a="whole"><i style="background-image:url(assets/img/whole.jpg)"></i><span>Whole</span><em>later</em></li>
@@ -199,7 +199,7 @@
                 <p class="caps" id="echo-eb">Today’s Echo</p>
                 <p class="echo-line" id="echo-line">You can stop now. The day is done.</p>
                 <div class="echo-actions"><button class="pill pill-lg" id="echo-save">Save to Mine</button><button class="pill pill-lg pill-ghost" id="echo-share">Share</button></div>
-                <button class="a-link soft-link" id="echo-next">Preview another day</button>
+                <button class="a-link soft-link" id="echo-next">See another day</button>
               </div>
             </section>
 
@@ -231,13 +231,13 @@
 
             <!-- Practice sheet -->
             <section class="sheet" id="sheet" aria-hidden="true">
-              <div class="sheet-top"><span class="grabber" aria-hidden="true"></span><button class="x glass" id="sheet-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dots" id="sheet-dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+              <div class="sheet-top"><span class="grabber" aria-hidden="true"></span><button class="x glass" id="sheet-x" aria-label="Close practice"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dots" id="sheet-dots"><i class="on"></i><i></i><i></i><i></i></div></div>
               <div class="step is-on" data-st="0">
-                <h3 class="a-h" id="st-title">Old rules</h3>
-                <p class="body-s soft" id="st-insight">Some rules kept you safe once. You’ve outgrown them.</p>
+                <h3 class="a-h" id="st-title">Whose voice is this?</h3>
+                <p class="body-s soft" id="st-insight">Some rules helped you once. You’re allowed to check if they still fit.</p>
                 <div class="q-card">
                   <p class="caps">One question</p>
-                  <p class="a-q" id="st-q">Where did this rule come from?</p>
+                  <p class="a-q" id="st-q">Whose voice tells you what you should do?</p>
                   <div class="ph-chips" id="st-chips"></div>
                   <p class="q-hint">Tap what feels closest. There’s no wrong answer.</p>
                 </div>
@@ -252,17 +252,17 @@
               <div class="step" data-st="2">
                 <div class="reflect">
                   <p class="caps">You said</p>
-                  <p class="you-line" id="st-you">“my parents”</p>
+                  <p class="you-line" id="st-you">“my mum or dad”</p>
                   <span class="reflect-rule" aria-hidden="true"></span>
-                  <p class="reflect-line" id="st-reflect">You can keep the rules that still help and let the others go. You decide which.</p>
+                  <p class="reflect-line" id="st-reflect">Many rules start at home. They made sense back then. You get to choose which still fit.</p>
                 </div>
-                <button class="a-btn bottom" id="st-next2">Continue</button>
+                <button class="a-btn bottom" id="st-next2">Show me one small step</button>
               </div>
               <div class="step" data-st="3">
                 <div class="try-wrap">
                   <p class="caps">One small thing to try</p>
-                  <h3 class="try-h" id="st-try">Put one thing for you first</h3>
-                  <p class="try-d" id="st-try-d">Write the old rule down. That’s all.</p>
+                  <h3 class="try-h" id="st-try">Write down one rule that isn’t yours</h3>
+                  <p class="try-d" id="st-try-d">Just notice it for now. No need to change it.</p>
                   <div class="cairn-drop" id="cairn-drop" aria-hidden="true"></div>
                   <p class="stone-msg" id="stone-msg" hidden>Your stone is placed. You showed up for yourself today.</p>
                 </div>
@@ -286,8 +286,8 @@
         </div>
         <div class="phone-ctrl">
           <p class="demo-note">A browser demo. Nothing you tap or type here is saved.</p>
-          <p class="ctrl-hint" id="ctrl-hint"><span class="live-dot" aria-hidden="true"></span><span id="ctrl-text">Playing · tap the phone to try it yourself</span></p>
-          <button class="link-dark" id="reset">Replay</button>
+          <p class="ctrl-hint" id="ctrl-hint"><span class="live-dot" aria-hidden="true"></span><span id="ctrl-text">Watch, or tap the phone to try it yourself</span></p>
+          <button class="link-dark" id="reset">Watch again</button>
         </div>
       </div>
     </div>
@@ -420,6 +420,6 @@
 </footer>
 
 <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
-<script src="assets/v2.js?v=13"></script>
+<script src="assets/v2.js?v=15"></script>
 </body>
 </html>
