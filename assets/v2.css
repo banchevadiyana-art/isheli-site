@@ -805,3 +805,23 @@ img,video{max-width:100%}
 /* hero pill: second part on its own line on phones */
 .pill-2{white-space:nowrap}
 @media (max-width:600px){.glass-pill{flex-wrap:wrap;row-gap:2px}.pill-sep{display:none}.pill-2{flex-basis:100%}.glass-pill .pill-ic{display:none}}
+
+/* her phone starts empty: gentle empty states until her own words arrive */
+.entry-empty{text-align:center;padding:28px 12px;opacity:.8}
+.entries:has(.entry) .entry-empty{display:none}
+
+/* optional name on the first screen */
+.name-field{display:flex;flex-direction:column;gap:6px;margin:2px 6px 2px}
+.name-field span{font:500 11px/14px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#7A6556}
+.name-field input{font:400 16px/20px var(--sans);color:var(--ink);background:#fff;border:1px solid rgba(46,38,32,.14);border-radius:14px;padding:11px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.name-field input:focus{border-color:#A08A7A;box-shadow:0 0 0 3px rgba(160,138,122,.18)}
+.name-field input::placeholder{color:#A39589}
+
+/* make it obvious the phone is a live, tappable demo */
+.demo-lead{font:400 16px/24px var(--sans);color:var(--ink);text-align:center;margin:0;max-width:340px}
+.phone-holder{position:relative;max-width:100%}
+.try-pill{position:absolute;left:50%;top:-17px;transform:translateX(-50%);z-index:40;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(46,38,32,.88);color:#F7F3EE;font:500 13px/1 var(--sans);letter-spacing:.02em;white-space:nowrap;pointer-events:none;box-shadow:0 8px 24px rgba(46,38,32,.25);animation:tryPulse 2.4s ease-in-out infinite;transition:opacity .3s,transform .3s}
+.try-pill .live-dot{width:7px;height:7px;border-radius:50%;background:#E9C9A8;flex:none}
+.try-pill.gone{opacity:0;transform:translate(-50%,-6px);animation:none}
+@keyframes tryPulse{0%,100%{box-shadow:0 8px 24px rgba(46,38,32,.25),0 0 0 0 rgba(233,201,168,.45)}50%{box-shadow:0 8px 24px rgba(46,38,32,.25),0 0 0 8px rgba(233,201,168,0)}}
+@media (prefers-reduced-motion:reduce){.try-pill{animation:none}}
