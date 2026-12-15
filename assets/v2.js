@@ -20,7 +20,7 @@ const ECHO={
  evening:["You can stop now. The day is done.","What went well, even a little?"],
  morning:["Before the day asks anything, ask yourself one thing.","What would make today feel like yours?"],
  afterPractice:["You gave yourself ten minutes. That’s new.","What you said matters. Keep it."],
- dayOff:["Today, rest is enough.","No stone today. Everything you’ve built is still here."],
+ dayOff:["Today, rest is enough.","No shell today. Everything you’ve built is still here."],
  heavyDay:["Today, just be gentle with yourself.","You’re carrying a lot. You can put some of it down."],
  comingBack:["Welcome back. Nothing was lost.","You came back. That’s the whole practice."],
  ordinary:["Ordinary days are where life actually happens.","Notice one beautiful thing today."],
@@ -179,7 +179,7 @@ const App={
   },
   placeStone(){
     this.stones++; buildCairn($('#cairn-drop'),this.stones,1.9,this.stones-1);
-    $('#st-stone').hidden=true; $('#stone-msg').hidden=false; $('#stone-msg').textContent=this.stones===1?'Your first stone. You showed up for yourself.':'Stone '+this.stones+'. You showed up for yourself today.';
+    $('#st-stone').hidden=true; $('#stone-msg').hidden=false; $('#stone-msg').textContent=this.stones===1?'Your first shell. You showed up for yourself.':'Shell '+this.stones+'. You showed up for yourself today.';
     setTimeout(()=>$('#st-done').hidden=false,900);
     this.done=true; this.moment='afterPractice'; this.echoIdx=0; this.renderEcho(); this.renderStones();
     $('#ph-card').hidden=true; $('#ph-done').hidden=false; $('#orb-dot').classList.add('show');
@@ -195,15 +195,15 @@ const App={
         $(lab,el).textContent = i===0 ? (wrap==='.b-list' && this.stones ? this.stoneLabel(this.stones) : 'now') : i===1 ? 'next' : 'later';});
     });
   },
-  stoneLabel(n){ return n===0?'No stones yet':n===1?'1 stone':n+' stones'; },
+  stoneLabel(n){ return n===0?'No shells yet':n===1?'1 shell':n+' shells'; },
   renderStones(){ buildCairn($('#mini-cairn'),this.stones,.36,-1); $('#ph-stones').textContent=this.stoneLabel(this.stones); this.orderSeason(); },
   renderEcho(){ const L=ECHO[this.moment]; const line=$('#echo-line'); line.classList.add('fade'); setTimeout(()=>{line.textContent=L[this.echoIdx%L.length];$('#echo-eb').textContent='Today’s Echo · '+EYEBROW[this.moment];line.classList.remove('fade')},200) },
   nextEcho(){ const keys=Object.keys(ECHO); this.moment=keys[(keys.indexOf(this.moment)+1)%keys.length]; this.echoIdx=0; this.renderEcho(); },
   keep(){
-    const t=$('#echo-line').textContent; if(this.kept.includes(t)) return this.toast('Already saved in Mine');
+    const t=$('#echo-line').textContent; if(this.kept.includes(t)) return this.toast('Already saved');
     this.kept.unshift(t); $('#mine-empty')?.remove();
-    const e=document.createElement('div'); e.className='entry added'; e.innerHTML='<p class="q"></p><p class="meta">Kept from Echo</p>'; $('.q',e).textContent=t; $('#mine-echoes').prepend(e);
-    this.toast('Saved to Mine');
+    const e=document.createElement('div'); e.className='entry added'; e.innerHTML='<p class="q"></p><p class="meta">A thought you kept</p>'; $('.q',e).textContent=t; $('#mine-echoes').prepend(e);
+    this.toast('Saved to Me');
   },
   reset(keepPractice){
     this.stones=0; this.done=false; this.moment=new Date().getHours()<11?'morning':new Date().getHours()>=19?'evening':'ordinary';
